@@ -46,7 +46,7 @@ export function CatechumeneDetail({
   transition = null,
   archiveAction = null
 }: Props) {
-  const photoUrl = getCatechumenePhotoUrl(catechumene.photo_path, "small");
+  const photoUrl = getCatechumenePhotoUrl(catechumene.photo_path, "large");
   const borderColor =
     catechumene.frat?.color_oklch?.trim() || "rgb(161 161 170)";
 
@@ -65,6 +65,7 @@ export function CatechumeneDetail({
                   alt=""
                   fill
                   unoptimized
+                  priority
                   className="object-cover"
                   sizes="160px"
                 />

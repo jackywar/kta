@@ -131,6 +131,7 @@ export function CandidatTiles({ candidats }: { candidats: CandidatWithResponsabl
         <li key={c.id}>
           <Link
             href={`/responsable/candidats/${c.id}`}
+            prefetch={false}
             className="block rounded-2xl focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
           >
             <CandidatTile candidat={c} />
@@ -142,7 +143,7 @@ export function CandidatTiles({ candidats }: { candidats: CandidatWithResponsabl
 }
 
 function CandidatTile({ candidat }: { candidat: CandidatWithResponsable }) {
-  const photoUrl = getCatechumenePhotoUrl(candidat.photo_path, "large");
+  const photoUrl = getCatechumenePhotoUrl(candidat.photo_path, "small");
   const statutMeta = getCandidatSuiviStatutMeta(
     candidat.candidat_suivi_statut ?? null
   );
@@ -159,6 +160,7 @@ function CandidatTile({ candidat }: { candidat: CandidatWithResponsable }) {
             alt=""
             fill
             unoptimized
+            loading="lazy"
             className="object-cover"
             sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 20vw"
           />
