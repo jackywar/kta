@@ -116,6 +116,7 @@ export function TopbarClient({ displayName, roleLine, navLinks }: Props) {
               <Link
                 key={item.href + item.label}
                 href={item.href}
+                prefetch={false}
                 className="text-xs font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
               >
                 {item.label}
@@ -128,6 +129,7 @@ export function TopbarClient({ displayName, roleLine, navLinks }: Props) {
       <div className="flex shrink-0 items-center gap-2 sm:gap-3">
         <Link
           href="/profile"
+          prefetch={false}
           className="max-w-[40vw] truncate text-xs font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline sm:max-w-none"
         >
           {displayName}
@@ -180,6 +182,7 @@ export function TopbarClient({ displayName, roleLine, navLinks }: Props) {
                     <li key={item.href + item.label}>
                       <Link
                         href={item.href}
+                        prefetch={false}
                         className="block rounded-lg px-3 py-2.5 text-sm font-medium text-foreground hover:bg-muted"
                         onClick={close}
                       >

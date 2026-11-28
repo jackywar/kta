@@ -10,7 +10,7 @@ import {
   getCatechumeneCategory,
   type CatechumeneWithFrat
 } from "@/lib/catechumenes";
-import type { Event } from "@/lib/events";
+import { loadCatechumeneAttendanceBundle } from "@/lib/catechumene-attendance-bundle";
 import type { EventAttendance } from "@/lib/event-attendances";
 
 function formatDate(s: string | null): string {
@@ -69,33 +69,8 @@ export default async function ResponsableCatechumeneDetailPage({
     redirect(`/responsable/neophytes/${id}`);
   }
 
-  const { data: linkedProfile, error: linkedProfileError } = await supabase
-    .from("profiles")
-    .select("id")
-    .eq("role", "catechumene")
-    .eq("catechumene_id", id)
-    .maybeSingle();
-
-  if (linkedProfileError && linkedProfileError.code !== "PGRST116") {
-    // PGRST116 = not found / no rows, which is fine
-    throw new Error(linkedProfileError.message);
-  }
-
-  const isUserLinked = !!linkedProfile;
-
-  const { data: events, error: eventsError } = await supabase
-    .from("events")
-    .select("id, date, libelle")
-    .order("date", { ascending: false });
-
-  if (eventsError) throw new Error(eventsError.message);
-
-  const { data: attendances, error: attError } = await supabase
-    .from("event_attendances")
-    .select("event_id, catechumene_id, absence_justifiee, justificatif")
-    .eq("catechumene_id", id);
-
-  if (attError) throw new Error(attError.message);
+  const { isUserLinked, events, attendances } =
+    await loadCatechumeneAttendanceBundle(supabase, id);
 
   return (
     <main className="min-h-screen bg-muted">
@@ -126,21 +101,15 @@ export default async function ResponsableCatechumeneDetailPage({
 
         <CatechumeneAttendanceRead
           catechumeneId={id}
-          events={((events ?? []) as unknown) as Pick<Event, "id" | "date" | "libelle">[]}
-          attendances={((attendances ?? []) as unknown) as Pick<
-            EventAttendance,
-            "event_id" | "absence_justifiee" | "justificatif"
-          >[]}
+          events={events}
+          attendances={attendances}
         />
 
         <div className="flex justify-end">
           <CatechumeneAttendanceAdd
             catechumeneId={id}
-            events={((events ?? []) as unknown) as Pick<Event, "id" | "date" | "libelle">[]}
-            attendances={((attendances ?? []) as unknown) as Pick<
-              EventAttendance,
-              "event_id"
-            >[]}
+            events={events}
+            attendances={attendances as Pick<EventAttendance, "event_id">[]}
           />
         </div>
       </div>
