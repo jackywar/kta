@@ -42,7 +42,7 @@ export function CandidatDetail({
   currentUserProfileId,
   showArchive = false
 }: Props) {
-  const photoUrl = getCatechumenePhotoUrl(candidat.photo_path, "small");
+  const photoUrl = getCatechumenePhotoUrl(candidat.photo_path, "large");
 
   return (
     <article className="overflow-hidden rounded-2xl border-2 border-border bg-card shadow-sm">
@@ -56,6 +56,7 @@ export function CandidatDetail({
                   alt=""
                   fill
                   unoptimized
+                  priority
                   className="object-cover"
                   sizes="160px"
                 />

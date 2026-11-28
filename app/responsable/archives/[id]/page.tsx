@@ -15,8 +15,7 @@ import {
   getCatechumeneCategory,
   type CatechumeneWithFrat
 } from "@/lib/catechumenes";
-import type { EventAttendance } from "@/lib/event-attendances";
-import type { Event } from "@/lib/events";
+import { loadCatechumeneAttendanceBundle } from "@/lib/catechumene-attendance-bundle";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 function formatDate(value: string | null): string {
@@ -115,38 +114,8 @@ export default async function ResponsableArchiveDetailPage({
     );
   }
 
-  const [{ data: linkedProfile, error: linkedError }, eventsResult, attendanceResult] =
-    await Promise.all([
-      supabase
-        .from("profiles")
-        .select("id")
-        .eq("role", "catechumene")
-        .eq("catechumene_id", id)
-        .maybeSingle(),
-      supabase
-        .from("events")
-        .select("id, date, libelle")
-        .order("date", { ascending: false }),
-      supabase
-        .from("event_attendances")
-        .select("event_id, catechumene_id, absence_justifiee, justificatif")
-        .eq("catechumene_id", id)
-    ]);
-
-  if (linkedError && linkedError.code !== "PGRST116") {
-    throw new Error(linkedError.message);
-  }
-  if (eventsResult.error) throw new Error(eventsResult.error.message);
-  if (attendanceResult.error) throw new Error(attendanceResult.error.message);
-
-  const events = (eventsResult.data ?? []) as unknown as Pick<
-    Event,
-    "id" | "date" | "libelle"
-  >[];
-  const attendances = (attendanceResult.data ?? []) as unknown as Pick<
-    EventAttendance,
-    "event_id" | "absence_justifiee" | "justificatif"
-  >[];
+  const { isUserLinked, events, attendances } =
+    await loadCatechumeneAttendanceBundle(supabase, id);
 
   return (
     <main className="min-h-screen bg-muted">
@@ -170,7 +139,7 @@ export default async function ResponsableArchiveDetailPage({
         <CatechumeneDetail
           catechumene={person}
           formatDate={formatDate}
-          isUserLinked={Boolean(linkedProfile)}
+          isUserLinked={isUserLinked}
           archiveAction="restore"
         />
 

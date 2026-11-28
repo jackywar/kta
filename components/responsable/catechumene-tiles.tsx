@@ -123,6 +123,7 @@ export function CatechumeneTiles({
           {clickable ? (
             <Link
               href={`${detailBasePath}/${c.id}`}
+              prefetch={false}
               className="block rounded-2xl focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
             >
               <CatechumeneTile catechumene={c} clickable />
@@ -145,7 +146,7 @@ export function CatechumeneTile({
   clickable?: boolean;
   footer?: ReactNode;
 }) {
-  const photoUrl = getCatechumenePhotoUrl(catechumene.photo_path, "large");
+  const photoUrl = getCatechumenePhotoUrl(catechumene.photo_path, "small");
   const borderColor =
     catechumene.frat?.color_oklch?.trim() || DEFAULT_BORDER_COLOR;
 
@@ -163,6 +164,7 @@ export function CatechumeneTile({
             alt=""
             fill
             unoptimized
+            loading="lazy"
             className="object-cover"
             sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 20vw"
           />
