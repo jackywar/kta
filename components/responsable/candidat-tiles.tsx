@@ -177,6 +177,11 @@ function CandidatTile({ candidat }: { candidat: CandidatWithResponsable }) {
         <p className="truncate text-sm font-medium text-foreground">
           {candidat.prenom} {candidat.nom}
         </p>
+        {candidat.parcours_alpha?.trim() ? (
+          <p className="mt-0.5 truncate text-xs text-muted-foreground">
+            Alpha : {candidat.parcours_alpha.trim()}
+          </p>
+        ) : null}
         <p className="mt-0.5 truncate text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
           Candidat
         </p>

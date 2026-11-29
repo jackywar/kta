@@ -58,6 +58,7 @@ export async function Topbar() {
         href: "/responsable/responsabilites",
         label: "Récap responsabilités"
       },
+      { href: "/responsable/equipe", label: "Equipe" },
       { href: "/responsable/archives", label: "Archives" }
     );
   }

@@ -22,6 +22,7 @@ type FormValues = {
   email: string;
   telephone: string;
   date_naissance: string;
+  parcours_alpha: string;
   rencontre_individuelle_date: string;
   rencontre_individuelle_texte: string;
 };
@@ -35,6 +36,7 @@ function toForm(c: Catechumene): FormValues {
     email: c.email ?? "",
     telephone: c.telephone ?? "",
     date_naissance: c.date_naissance ?? "",
+    parcours_alpha: c.parcours_alpha ?? "",
     rencontre_individuelle_date: c.rencontre_individuelle_date ?? "",
     rencontre_individuelle_texte: c.rencontre_individuelle_texte ?? ""
   };
@@ -81,6 +83,7 @@ export function CandidatEditForm({
           email: values.email.trim() || undefined,
           telephone: values.telephone.trim() || undefined,
           date_naissance: values.date_naissance.trim() || undefined,
+          parcours_alpha: values.parcours_alpha.trim() || undefined,
           rencontre_individuelle_date:
             values.rencontre_individuelle_date.trim() || undefined,
           rencontre_individuelle_texte:
@@ -277,6 +280,19 @@ export function CandidatEditForm({
             type="tel"
             value={values.telephone}
             onChange={(e) => set("telephone", e.target.value)}
+            className={inputClass}
+          />
+        </div>
+
+        <div className="space-y-2">
+          <label className={labelClass} htmlFor="e-parcours-alpha">
+            Parcours Alpha
+          </label>
+          <input
+            id="e-parcours-alpha"
+            type="text"
+            value={values.parcours_alpha}
+            onChange={(e) => set("parcours_alpha", e.target.value)}
             className={inputClass}
           />
         </div>

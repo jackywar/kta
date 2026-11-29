@@ -25,6 +25,7 @@ export function CandidatCreateForm({
     email: "",
     telephone: "",
     date_naissance: "",
+    parcours_alpha: "",
     rencontre_individuelle_date: "",
     rencontre_individuelle_texte: ""
   });
@@ -53,6 +54,7 @@ export function CandidatCreateForm({
           email: values.email.trim() || undefined,
           telephone: values.telephone.trim() || undefined,
           date_naissance: values.date_naissance.trim() || undefined,
+          parcours_alpha: values.parcours_alpha.trim() || undefined,
           rencontre_individuelle_date:
             values.rencontre_individuelle_date.trim() || undefined,
           rencontre_individuelle_texte:
@@ -186,6 +188,19 @@ export function CandidatCreateForm({
             type="tel"
             value={values.telephone}
             onChange={(e) => set("telephone", e.target.value)}
+            className={inputClass}
+          />
+        </div>
+
+        <div className="space-y-2">
+          <label className={labelClass} htmlFor="c-parcours-alpha">
+            Parcours Alpha
+          </label>
+          <input
+            id="c-parcours-alpha"
+            type="text"
+            value={values.parcours_alpha}
+            onChange={(e) => set("parcours_alpha", e.target.value)}
             className={inputClass}
           />
         </div>

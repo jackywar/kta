@@ -20,6 +20,7 @@ type FormValues = {
   telephone: string;
   date_naissance: string;
   observations: string;
+  parcours_alpha: string;
   aine_dans_la_foi: string;
   annee_bapteme_previsionnelle: string;
   date_bapteme: string;
@@ -40,6 +41,7 @@ function catechumeneToForm(c: Catechumene): FormValues {
     telephone: c.telephone ?? "",
     date_naissance: c.date_naissance ?? "",
     observations: c.observations ?? "",
+    parcours_alpha: c.parcours_alpha ?? "",
     aine_dans_la_foi: c.aine_dans_la_foi ?? "",
     annee_bapteme_previsionnelle:
       c.annee_bapteme_previsionnelle != null
@@ -119,6 +121,7 @@ export function CatechumenesTable({
         telephone: editValues.telephone.trim() || undefined,
         date_naissance: editValues.date_naissance.trim() || undefined,
         observations: editValues.observations.trim() || undefined,
+        parcours_alpha: editValues.parcours_alpha.trim() || undefined,
         aine_dans_la_foi: editValues.aine_dans_la_foi.trim() || undefined,
         annee_bapteme_previsionnelle: editValues.annee_bapteme_previsionnelle.trim()
           ? parseInt(editValues.annee_bapteme_previsionnelle, 10)
@@ -477,6 +480,19 @@ export function CatechumenesTable({
                 />
               </div>
 
+              <div className="space-y-2">
+                <label className="text-sm font-medium text-foreground" htmlFor="e-parcours-alpha">
+                  Parcours Alpha
+                </label>
+                <input
+                  id="e-parcours-alpha"
+                  type="text"
+                  value={editValues.parcours_alpha}
+                  onChange={(e) => set("parcours_alpha", e.target.value)}
+                  className="h-11 w-full rounded-xl border border-border bg-card px-3 text-sm shadow-sm outline-none transition focus:border-ring focus:ring-4 focus:ring-ring/20"
+                />
+              </div>
+
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-foreground" htmlFor="e-date-naissance">
@@ -577,6 +593,7 @@ export function CatechumenesTable({
                   value={editValues.observations}
                   onChange={(e) => set("observations", e.target.value)}
                   className="font-mono"
+                  autoGrow
                 />
               </div>
 

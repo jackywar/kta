@@ -17,6 +17,7 @@ const bodySchema = z.object({
   email: z.union([z.string().email(), z.literal("")]).optional(),
   telephone: z.string().optional(),
   date_naissance: z.string().optional(),
+  parcours_alpha: z.string().optional(),
   rencontre_individuelle_date: z.string().optional().nullable(),
   rencontre_individuelle_texte: z.string().optional().nullable(),
   responsable_profile_id: z.union([z.string().uuid(), z.null()]).optional(),
@@ -100,6 +101,7 @@ export async function POST(req: Request) {
     email: emailVal || null,
     telephone: d.telephone?.trim() ?? null,
     date_naissance: d.date_naissance?.trim() || null,
+    parcours_alpha: d.parcours_alpha?.trim() || null,
     rencontre_individuelle_date: d.rencontre_individuelle_date?.trim() || null,
     rencontre_individuelle_texte: d.rencontre_individuelle_texte?.trim() ?? null
   };

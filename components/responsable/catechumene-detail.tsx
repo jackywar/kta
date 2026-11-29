@@ -120,6 +120,7 @@ export function CatechumeneDetail({
       <dl className="grid gap-4 p-6 sm:grid-cols-2">
         <Field label="Email" value={catechumene.email ?? ""} />
         <Field label="Téléphone" value={catechumene.telephone ?? ""} />
+        <Field label="Parcours Alpha" value={catechumene.parcours_alpha ?? ""} />
         <Field
           label="Date de naissance"
           value={formatDate(catechumene.date_naissance)}

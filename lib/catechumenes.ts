@@ -55,6 +55,8 @@ export type Catechumene = {
   telephone: string | null;
   date_naissance: string | null;
   observations: string | null;
+  /** Parcours Alpha (texte libre, affiché sur les tuiles si renseigné). */
+  parcours_alpha: string | null;
   aine_dans_la_foi: string | null;
   annee_bapteme_previsionnelle: number | null;
   date_bapteme: string | null;
@@ -136,7 +138,7 @@ export type CatechumeneWithFrat = Catechumene & {
  */
 export type CatechumeneTileData = Pick<
   Catechumene,
-  "id" | "nom" | "prenom" | "photo_path" | "frat_id"
+  "id" | "nom" | "prenom" | "photo_path" | "frat_id" | "parcours_alpha"
 > & {
   frat: CatechumeneFratInfo | null;
 };
@@ -147,6 +149,7 @@ export const CATECHUMENE_TILE_SELECT = `
   prenom,
   photo_path,
   frat_id,
+  parcours_alpha,
   frat:frats (
     id,
     name,

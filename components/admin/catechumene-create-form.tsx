@@ -15,6 +15,7 @@ type FormValues = {
   telephone: string;
   date_naissance: string;
   observations: string;
+  parcours_alpha: string;
   aine_dans_la_foi: string;
   annee_bapteme_previsionnelle: string;
   date_bapteme: string;
@@ -34,6 +35,7 @@ const emptyForm: FormValues = {
   telephone: "",
   date_naissance: "",
   observations: "",
+  parcours_alpha: "",
   aine_dans_la_foi: "",
   annee_bapteme_previsionnelle: "",
   date_bapteme: "",
@@ -76,6 +78,7 @@ export function CatechumeneCreateForm({
         telephone: values.telephone.trim() || undefined,
         date_naissance: values.date_naissance.trim() || undefined,
         observations: values.observations.trim() || undefined,
+        parcours_alpha: values.parcours_alpha.trim() || undefined,
         aine_dans_la_foi: values.aine_dans_la_foi.trim() || undefined,
         annee_bapteme_previsionnelle: values.annee_bapteme_previsionnelle.trim()
           ? parseInt(values.annee_bapteme_previsionnelle, 10)
@@ -231,6 +234,19 @@ export function CatechumeneCreateForm({
         />
       </div>
 
+      <div className="space-y-2">
+        <label className="text-sm font-medium text-foreground" htmlFor="c-parcours-alpha">
+          Parcours Alpha
+        </label>
+        <input
+          id="c-parcours-alpha"
+          type="text"
+          value={values.parcours_alpha}
+          onChange={(e) => set("parcours_alpha", e.target.value)}
+          className="h-11 w-full rounded-xl border border-border bg-card px-3 text-sm shadow-sm outline-none transition focus:border-ring focus:ring-4 focus:ring-ring/20"
+        />
+      </div>
+
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
           <label className="text-sm font-medium text-foreground" htmlFor="c-date-naissance">
@@ -339,6 +355,7 @@ export function CatechumeneCreateForm({
           onChange={(e) => set("observations", e.target.value)}
           className="font-mono"
           placeholder="Notes libres en markdown…"
+          autoGrow
         />
       </div>
 

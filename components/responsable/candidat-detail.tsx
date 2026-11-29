@@ -113,6 +113,7 @@ export function CandidatDetail({
         </div>
         <Field label="Email" value={candidat.email ?? ""} />
         <Field label="Téléphone" value={candidat.telephone ?? ""} />
+        <Field label="Parcours Alpha" value={candidat.parcours_alpha ?? ""} />
         <Field
           label="Date de naissance"
           value={formatDate(candidat.date_naissance)}

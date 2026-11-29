@@ -177,10 +177,15 @@ export function CatechumeneTile({
           </div>
         )}
       </div>
-      <div className="shrink-0 border-t border-border/60 px-3 py-2.5 text-center">
+      <div className="shrink-0 space-y-1 border-t border-border/60 px-3 py-2.5 text-center">
         <p className="truncate text-sm font-medium text-foreground">
           {catechumene.prenom} {catechumene.nom}
         </p>
+        {catechumene.parcours_alpha?.trim() ? (
+          <p className="truncate text-xs text-muted-foreground">
+            Alpha : {catechumene.parcours_alpha.trim()}
+          </p>
+        ) : null}
       </div>
       {footer != null ? (
         <div className="shrink-0 border-t border-border/60 px-3 py-2">{footer}</div>

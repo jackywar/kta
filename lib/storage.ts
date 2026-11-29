@@ -1,9 +1,16 @@
 export const CATECHUMENE_PHOTOS_BUCKET = "catechumene-photos";
+export const RESPONSABLE_PHOTOS_BUCKET = "responsable-photos";
 
 /** Variantes WebP générées à l'upload (jamais d'original stocké). */
 export type CatechumenePhotoVariant = "small" | "large";
+export type ResponsablePhotoVariant = "small" | "large";
 
 export const CATECHUMENE_PHOTO_VARIANTS: readonly CatechumenePhotoVariant[] = [
+  "small",
+  "large"
+] as const;
+
+export const RESPONSABLE_PHOTO_VARIANTS: readonly ResponsablePhotoVariant[] = [
   "small",
   "large"
 ] as const;
@@ -24,12 +31,29 @@ export function catechumenePhotoVersionPrefix(
   return `${catechumeneId}/${versionId}`;
 }
 
+export function responsablePhotoVersionPrefix(
+  responsableId: string,
+  versionId: string
+): string {
+  return `${responsableId}/${versionId}`;
+}
+
 export function isLegacyCatechumenePhotoPath(photoPath: string): boolean {
   return /(^|\/)photo\.jpg$/i.test(photoPath);
 }
 
 /** Chemins Storage des deux variantes pour une version active. */
 export function catechumenePhotoObjectPaths(versionPrefix: string): {
+  small: string;
+  large: string;
+} {
+  return {
+    small: `${versionPrefix}/small.webp`,
+    large: `${versionPrefix}/large.webp`
+  };
+}
+
+export function responsablePhotoObjectPaths(versionPrefix: string): {
   small: string;
   large: string;
 } {
@@ -53,6 +77,16 @@ export function resolveCatechumenePhotoObjectPath(
   return catechumenePhotoObjectPaths(photoPath)[variant];
 }
 
+export function resolveResponsablePhotoObjectPath(
+  photoPath: string,
+  variant: ResponsablePhotoVariant
+): string {
+  if (isLegacyCatechumenePhotoPath(photoPath)) {
+    return photoPath;
+  }
+  return responsablePhotoObjectPaths(photoPath)[variant];
+}
+
 /** URL publique pour afficher la photo (côté client, bucket public). */
 export function getCatechumenePhotoUrl(
   photoPath: string | null,
@@ -66,11 +100,31 @@ export function getCatechumenePhotoUrl(
   return `${base.replace(/\/$/, "")}/storage/v1/object/public/${CATECHUMENE_PHOTOS_BUCKET}/${objectPath}`;
 }
 
+export function getResponsablePhotoUrl(
+  photoPath: string | null,
+  variant: ResponsablePhotoVariant = "small"
+): string | null {
+  if (!photoPath) return null;
+  const base =
+    typeof process !== "undefined" && process.env?.NEXT_PUBLIC_SUPABASE_URL;
+  if (!base) return null;
+  const objectPath = resolveResponsablePhotoObjectPath(photoPath, variant);
+  return `${base.replace(/\/$/, "")}/storage/v1/object/public/${RESPONSABLE_PHOTOS_BUCKET}/${objectPath}`;
+}
+
 /** Liste des chemins à supprimer pour une référence `photo_path` active. */
 export function catechumenePhotoPathsToRemove(photoPath: string): string[] {
   if (isLegacyCatechumenePhotoPath(photoPath)) {
     return [photoPath];
   }
   const { small, large } = catechumenePhotoObjectPaths(photoPath);
+  return [small, large];
+}
+
+export function responsablePhotoPathsToRemove(photoPath: string): string[] {
+  if (isLegacyCatechumenePhotoPath(photoPath)) {
+    return [photoPath];
+  }
+  const { small, large } = responsablePhotoObjectPaths(photoPath);
   return [small, large];
 }
