@@ -106,14 +106,11 @@ export function ResponsableEditForm({
       </div>
 
       <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
-        <h2 className="text-sm font-semibold text-foreground">Photo</h2>
-        <div className="mt-3">
-          <ResponsablePhotoField
-            responsableId={responsable.id}
-            photoPath={responsable.photo_path}
-            onPhotoChange={() => router.refresh()}
-          />
-        </div>
+        <ResponsablePhotoField
+          responsableId={responsable.id}
+          photoPath={responsable.photo_path}
+          onPhotoChange={() => router.refresh()}
+        />
       </div>
 
       <div className="space-y-4 rounded-2xl border border-border bg-card p-6 shadow-sm">

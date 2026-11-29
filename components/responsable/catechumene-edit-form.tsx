@@ -148,14 +148,11 @@ export function CatechumeneEditForm({
       </div>
 
       <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
-        <h2 className="text-sm font-semibold text-foreground">Photo</h2>
-        <div className="mt-3">
-          <CatechumenePhotoField
-            catechumeneId={catechumene.id}
-            photoPath={catechumene.photo_path}
-            onPhotoChange={() => router.refresh()}
-          />
-        </div>
+        <CatechumenePhotoField
+          catechumeneId={catechumene.id}
+          photoPath={catechumene.photo_path}
+          onPhotoChange={() => router.refresh()}
+        />
       </div>
 
       <div className="rounded-2xl border border-border bg-card p-6 shadow-sm space-y-4">
